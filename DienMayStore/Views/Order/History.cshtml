@@ -1,0 +1,58 @@
+﻿@model IEnumerable<DienMayStore.Models.Order>
+
+@{
+    ViewData["Title"] = "Đơn hàng của tôi";
+}
+
+<h2>Đơn hàng của tôi</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Bạn chưa có đơn hàng nào.
+    </div>
+}
+else
+{
+    <table class="table table-bordered table-hover text-center align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Mã đơn</th>
+                <th>Sản phẩm</th>
+                <th>Ngày đặt</th>
+                <th>Tổng tiền</th>
+                <th>Trạng thái</th>
+                <th>Dự kiến giao</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>#@item.Id</td>
+
+                    <td>
+                        @string.Join(", ", item.OrderDetails.Select(x => x.ProductName))
+                    </td>
+
+                    <td>
+                        @item.OrderDate.ToString("dd/MM/yyyy HH:mm")
+                    </td>
+
+                    <td>
+                        @item.TotalAmount.ToString("N0") VNĐ
+                    </td>
+
+                    <td>
+                        @item.OrderStatus
+                    </td>
+
+                    <td>
+                        @item.OrderDate.AddDays(3).ToString("dd/MM/yyyy")
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

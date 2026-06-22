@@ -1,0 +1,17 @@
+﻿@model List<DienMayStore.Models.CartItem>
+
+<h2>Thanh toán</h2>
+
+<form method="post">
+    <input name="fullName" class="form-control" placeholder="Họ tên" />
+    <input name="phone" class="form-control" placeholder="Số điện thoại" />
+    <input name="address" class="form-control" placeholder="Địa chỉ" />
+
+    <hr />
+
+    <h4>Tổng tiền: @Model.Sum(x => x.Price * x.Quantity)</h4>
+
+    <button type="submit" class="btn btn-success">
+        Đặt hàng
+    </button>
+</form>

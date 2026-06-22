@@ -1,0 +1,37 @@
+﻿@{
+    ViewData["Title"] = "Dashboard Admin";
+}
+
+<h2>📊 Dashboard Admin</h2>
+
+<div class="row">
+
+    <div class="col-md-3">
+        <div class="card bg-primary text-white p-3">
+            <h4>Đơn hàng</h4>
+            <h2>@ViewBag.TotalOrders</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-success text-white p-3">
+            <h4>Doanh thu</h4>
+            <h2>@ViewBag.TotalRevenue ₫</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-warning text-white p-3">
+            <h4>Đơn hôm nay</h4>
+            <h2>@ViewBag.TodayOrders</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-danger text-white p-3">
+            <h4>Sản phẩm</h4>
+            <h2>@ViewBag.TotalProducts</h2>
+        </div>
+    </div>
+
+</div>  

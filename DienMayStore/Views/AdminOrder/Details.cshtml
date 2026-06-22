@@ -1,0 +1,27 @@
+﻿@model DienMayStore.Models.Order
+
+<h2>Chi tiết đơn hàng #@Model.Id</h2>
+
+<p><b>Khách:</b> @Model.CustomerName</p>
+<p><b>SĐT:</b> @Model.PhoneNumber</p>
+<p><b>Địa chỉ:</b> @Model.ShippingAddress</p>
+<p><b>Tổng tiền:</b> @Model.TotalAmount</p>
+
+<hr />
+
+<table class="table">
+    <tr>
+        <th>Sản phẩm</th>
+        <th>Số lượng</th>
+        <th>Giá</th>
+    </tr>
+
+    @foreach (var item in Model.OrderDetails)
+    {
+        <tr>
+            <td>@item.ProductName</td>
+            <td>@item.Quantity</td>
+            <td>@item.Price</td>
+        </tr>
+    }
+</table>

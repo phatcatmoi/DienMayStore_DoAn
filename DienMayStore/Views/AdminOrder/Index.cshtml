@@ -1,0 +1,90 @@
+﻿@model List<DienMayStore.Models.Order>
+
+<h2>Danh sách đơn hàng</h2>
+
+<table class="table table-bordered table-hover align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Mã đơn</th>
+            <th>Khách hàng</th>
+            <th>Số điện thoại</th>
+            <th>Sản phẩm</th>
+            <th>Tổng tiền</th>
+            <th>Thanh toán</th>
+            <th>Trạng thái</th>
+            <th>Dự kiến giao</th>
+            <th>Cập nhật</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>#@item.Id</td>
+
+                <td>@item.CustomerName</td>
+
+                <td>@item.PhoneNumber</td>
+
+                <td>
+                    @foreach (var detail in item.OrderDetails)
+                    {
+                        <div>
+                            <strong>@detail.ProductName</strong>
+
+                            <span class="text-muted">
+                                × @detail.Quantity
+                            </span>
+                        </div>
+                    }
+                </td>
+
+                <td class="text-danger fw-bold">
+                    @item.TotalAmount.ToString("N0") VNĐ
+                </td>
+
+                <td>@item.PaymentMethod</td>
+
+                <td>
+                    <span class="badge bg-info">
+                        @item.OrderStatus
+                    </span>
+                </td>
+
+                <td>
+                    @item.OrderDate.AddDays(3).ToString("dd/MM/yyyy")
+                </td>
+
+                <td>
+                    <form asp-action="UpdateStatus" method="post">
+
+                        <input type="hidden"
+                               name="id"
+                               value="@item.Id" />
+
+                        <select name="status"
+                                class="form-select form-select-sm mb-2">
+
+                            <option value="Pending">Chờ xác nhận</option>
+
+                            <option value="Confirmed">Đã xác nhận</option>
+
+                            <option value="Shipping">Đang giao</option>
+
+                            <option value="Completed">Hoàn thành</option>
+
+                            <option value="Cancelled">Đã hủy</option>
+
+                        </select>
+
+                        <button class="btn btn-primary btn-sm w-100">
+                            Cập nhật
+                        </button>
+
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

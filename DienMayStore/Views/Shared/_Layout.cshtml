@@ -1,0 +1,201 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - DienMayStore</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/DienMayStore.styles.css" asp-append-version="true" />
+
+    <style>
+            .top-header {
+                background-color: #e30019;
+            }
+
+            .navbar-brand {
+                color: #ffd400 !important;
+                font-size: 28px;
+                font-weight: bold;
+            }
+
+            .nav-link {
+                color: white !important;
+                font-weight: 500;
+            }
+
+            .nav-link:hover {
+                color: #ffd400 !important;
+            }
+
+            .search-box {
+                width: 350px;
+            }
+
+            footer {
+                background: #f8f9fa;
+                padding: 15px 0;
+                margin-top: 30px;
+            }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg top-header shadow-sm">
+            <div class="container">
+
+                <a class="navbar-brand"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    ĐIỆN MÁY STORE
+                </a>
+
+                <button class="navbar-toggler bg-light"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarContent">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarContent">
+
+                    <form class="d-flex mx-auto search-box">
+                        <input class="form-control"
+                               type="search"
+                               placeholder="Bạn cần tìm gì hôm nay?" />
+                    </form>
+
+                    <ul class="navbar-nav ms-auto align-items-center">
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Trang chủ
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Products"
+                               asp-action="Index">
+                                Sản phẩm
+                            </a>
+                        </li>
+
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       asp-controller="Products"
+                                       asp-action="Create">
+                                        Thêm sản phẩm
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       asp-controller="Products"
+                                       asp-action="Index">
+                                        Quản lý sản phẩm
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       href="/AdminOrder">
+                                        Quản lý đơn hàng
+                                    </a>
+                                </li>
+                            }
+                            else
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       asp-controller="Cart"
+                                       asp-action="Index">
+                                        🛒 Giỏ hàng
+                                    </a>
+                                </li>
+                            }
+
+                            <li class="nav-item">
+                                <span class="nav-link">
+                                    Xin chào, @User.Identity.Name
+                                </span>
+                            </li>
+
+                            @if (!User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark"
+                                       asp-controller="Order"
+                                       asp-action="History">
+                                        Đơn hàng của tôi
+                                    </a>
+                                </li>
+                            }
+
+                            <li class="nav-item">
+                                <form asp-area="Identity"
+                                      asp-page="/Account/Logout"
+                                      method="post">
+
+                                    <button type="submit"
+                                            class="btn btn-link nav-link border-0">
+                                        Đăng xuất
+                                    </button>
+
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-area="Identity"
+                                   asp-page="/Account/Register">
+                                    Đăng ký
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-area="Identity"
+                                   asp-page="/Account/Login">
+                                    Đăng nhập
+                                </a>
+                            </li>
+                        }
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container mt-4">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top text-muted">
+        <div class="container text-center">
+            © 2026 - DienMayStore | Hệ thống bán lẻ điện máy trực tuyến
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>
